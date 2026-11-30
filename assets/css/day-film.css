@@ -8,6 +8,7 @@
 
 .day-film {
   --day-film-control-inset: clamp(12px, 2vw, 32px);
+  --day-film-control-bottom: clamp(12px, 2vw, 26px);
   isolation: isolate;
   width: 100%;
   aspect-ratio: 2 / 1;
@@ -54,7 +55,7 @@
   position: absolute;
   z-index: 1;
   right: var(--day-film-control-inset);
-  bottom: clamp(12px, 2vw, 26px);
+  bottom: var(--day-film-control-bottom);
   min-height: 44px;
   padding: 0 17px;
   border: 1px solid #ffffff68;
@@ -69,8 +70,13 @@
 .day-film-toggle:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 @media (max-width: 620px) {
   .day-film { aspect-ratio: 4 / 3; }
-  .day-film-socials { top: 12px; }
-  .day-film-copy { left: 4.5%; top: 70px; width: 62%; }
+  .day-film-socials {
+    top: auto;
+    right: auto;
+    bottom: var(--day-film-control-bottom);
+    left: var(--day-film-control-inset);
+  }
+  .day-film-copy { left: 4.5%; top: 6%; width: 62%; }
   .day-film-copy p { font-size: clamp(20px, 5.25vw, 30px); }
 }
 
