@@ -84,7 +84,7 @@
   <h1>Privacy Policy</h1>
 
   <p class="updated">
-    Version 1.0 · Effective date: To be set at release
+    Version 1.0 · Effective date: 30 November 2026
   </p>
 
   <p>
@@ -95,12 +95,10 @@
   </p>
 
   <p>
-    ESIVA is currently in development. This policy describes the application
-    planned for public release. It distinguishes the existing essential local
-    Apple Health and external AI Nutrition processing, and the existing
-    optional Story AI Processing, Voice Training AI Processing and Apple Music
-    AI Processing, from
-    planned optional analytics, which are not yet operating.
+    This policy explains how ESIVA processes personal information to provide
+    its core service and optional AI features. App usage analytics and health
+    and outcome analytics are planned separately. Those analytics do not yet
+    collect or transfer data.
   </p>
 
   <h2>1. Plain-English Summary</h2>
@@ -158,6 +156,13 @@
       calibration, public playlist classification and personalized music-library
       planning. Withdrawal stops new Music AI processing; saved selections
       remain available for playback when no new AI request is needed.
+    </li>
+
+    <li>
+      <a href="#chat-ai-processing">Chat AI Processing (C9)</a> is optional.
+      ESIVA Chat accepts typed or dictated questions. For an OpenAI request,
+      your iPhone sends the text you submit and may include recent exchanges
+      and selected summaries of your nutrition, training, sleep and Recovery.
     </li>
 
     <li>
@@ -279,6 +284,13 @@
     consent has not been requested.
   </p>
 
+  <p>
+    Optional <a href="#chat-ai-processing">Chat AI Processing consent</a> has
+    its own versioned Keychain record on your iPhone. It records the purpose,
+    consent version, your decision and its date, an identifier for that
+    decision, the App version and build, and locale.
+  </p>
+
   <h2>3. How Information Is Used</h2>
 
   <p>Information available to ESIVA may be used to:</p>
@@ -291,6 +303,7 @@
     <li>create Story images and related results with separate C6 consent;</li>
     <li>interpret your workout descriptions with separate C7 consent;</li>
     <li>personalize music calibration and music-library planning with separate C8 consent;</li>
+    <li>answer ESIVA Chat questions with separate C9 consent;</li>
     <li>show training and muscle-load progress;</li>
     <li>provide recovery-related guidance;</li>
     <li>
@@ -410,7 +423,7 @@
 
   <p>
     To withdraw C2, open Settings → Consent Center → Withdraw Essential Data
-    Consent. Withdrawal blocks normal App access, new AI requests covered by C2 and new
+    Consent. Withdrawal blocks normal App access, new AI requests that require C2 and new
     covered iPhone-initiated HealthKit authorization, reading and refresh
     operations. It does not revoke Apple's system permissions, reset C3/C4
     choices, automatically delete existing local data or erase information
@@ -777,6 +790,101 @@
     separate lifecycles, as explained in sections 10 and 12.
   </p>
 
+  <h2 id="chat-ai-processing" style="scroll-margin-top: 6rem;">5.4. Chat AI Processing (C9)</h2>
+
+  <p>
+    ESIVA Chat answers questions about the App and helps you understand your
+    recorded nutrition, training, sleep and Recovery information. It requires
+    separate, optional consent, which you can give when you open Chat from Today
+    or in Settings → Consent Center. The consent checkbox starts unchecked.
+    Continue requires your selection. Declining closes Chat and leaves it
+    unavailable until you grant consent. You can try again directly from Today.
+    Normal App access still requires C1 and C2. Chat also requires valid C2
+    consent and applicable subscription access.
+  </p>
+
+  <h3>Typing, dictation and sending</h3>
+
+  <p>
+    You can type a question or dictate it using Apple Speech. Dictation requires
+    separate iOS microphone and speech recognition permissions. Apple Speech
+    may process audio outside your device. You can edit the transcription
+    before sending it. ESIVA sends text to OpenAI when an external answer is
+    needed. The OpenAI requests for Chat do not include microphone audio.
+    Some questions receive an answer on your iPhone without an OpenAI request.
+  </p>
+
+  <h3>Information sent to OpenAI</h3>
+
+  <p>
+    For an external answer, your iPhone sends your submitted question directly
+    to OpenAI. The request may also include excerpts from up to five recent
+    exchanges in the open chat, the requested answer language, the time period
+    being discussed, excerpts from the App guide and selected summaries from
+    your local records. Your question and earlier messages can themselves
+    contain personal or health information you choose to include.
+  </p>
+
+  <ul>
+    <li>
+      <strong>Nutrition and meals.</strong> Summaries can include calorie and
+      nutrient targets, proposed dishes, logged food names, meal slots and
+      dates, logged energy and nutrient totals, logging coverage, and
+      comparisons between published suggestions and recorded meals.
+    </li>
+    <li>
+      <strong>Training.</strong> Summaries can include the current training plan
+      and its estimated duration and calorie targets, recorded workout counts,
+      types, titles and duration, training consistency, and Training Load
+      comparisons. Related workout measures can include average heart rate
+      and time spent in higher heart rate zones.
+    </li>
+    <li>
+      <strong>Sleep and Recovery.</strong> Summaries can include sleep duration,
+      sleep stages and efficiency, overnight heart rate and heart rate
+      variability, breathing rate, oxygen saturation, wrist temperature
+      changes, other sleep measurements, and Recovery scores, factors and
+      self-reported ratings.
+    </li>
+  </ul>
+
+  <p>
+    ESIVA selects context based on the question and recent exchange. Personal
+    summaries can cover today, seven days or up to 42 days. A Training Load
+    comparison can use the preceding 42 completed days. The App sends selected
+    facts and excerpts rather than complete HealthKit records, full journals
+    or full workout histories. Each request can use a different subset.
+  </p>
+
+  <p>
+    OpenAI receives text and context to count tokens before generating an
+    answer. This transfer can occur even if no answer is generated. The App
+    can send a smaller input for another token count or retry a response that
+    fails its checks. Reply generation uses OpenAI's Responses API with response
+    storage disabled for the generation request. OpenAI's processing and
+    retention are described in section 10.
+  </p>
+
+  <h3>Withdrawal and storage</h3>
+
+  <p>
+    In Settings → Consent Center, choose Withdraw Chat Consent to stop new
+    Chat processing. Chat closes and clears the open conversation when the
+    consent is withdrawn. You can grant consent again from Today or in Consent
+    Center. Withdrawal leaves other ESIVA features and their separate consent
+    choices available, does not cancel a subscription, and does not
+    automatically erase information already processed by Apple or OpenAI.
+  </p>
+
+  <p>
+    Questions and answers are held in memory while Chat is open. ESIVA keeps
+    no separate chat transcript archive. During a valid grant, it can save a
+    local history of applicable published meal suggestions for later Chat
+    questions, even when Chat is closed. This history and the separate
+    commercial records are described in sections 10 and 12. Your underlying
+    meal, training, sleep and Recovery records keep their own lifecycles.
+  </p>
+
   <h2>6. Health Data and Advertising</h2>
 
   <p>
@@ -858,8 +966,9 @@
     requests and the separate optional <a href="#story-ai-processing">C6 Story
     AI Processing</a> requests, as well as
     <a href="#voice-training-ai-processing">C7 Voice Training AI Processing</a>
-    and <a href="#apple-music-ai-processing">C8 Apple Music AI Processing</a>
-    requests. Apple provides Apple Speech recognition, Apple Music access and
+    <a href="#apple-music-ai-processing">C8 Apple Music AI Processing</a> and
+    <a href="#chat-ai-processing">C9 Chat AI Processing</a> requests. Apple
+    provides Apple Speech recognition, including for Chat dictation, Apple Music access and
     relevant device, Health and App Store services. Soundcharts supplies the
     separate music-data services described in section 5.3. Website hosting and email infrastructure
     are separate from these OpenAI flows; they do not imply an ESIVA server
@@ -880,10 +989,19 @@
   </p>
 
   <p>
+    Apple CloudKit also stores separate Chat commercial records and eCoin
+    settlement information for reply allowances, paid reply authorization,
+    delivery and reconciliation. Those records contain operation identifiers,
+    funding and delivery information, allowance timestamps and counters.
+    They do not contain Chat questions, answers, recordings or health
+    summaries. Withdrawing C9 does not erase billing evidence.
+  </p>
+
+  <p>
     OpenAI processes the information needed to provide AI Nutrition,
     optional Story AI Processing, optional Voice Training AI Processing and
-    optional Apple Music AI Processing under the applicable service and
-    data-processing terms. This policy does not
+    optional Apple Music AI Processing and optional Chat AI Processing under
+    the applicable service and data-processing terms. This policy does not
     guarantee a particular provider retention period, processing location or
     automatic deletion of previously submitted requests.
   </p>
@@ -897,7 +1015,7 @@
 
   <ul>
     <li>
-      Necessary contractual processing outside C2, C6, C7 and C8, where applicable,
+      Necessary contractual processing outside C2, C6, C7, C8 and C9, where applicable,
       relies on Article 6(1)(b). This includes recording acceptance of the Terms (C1)
       and necessary service operations outside those consent-based purposes.
       C1 is not health-data consent.
@@ -933,6 +1051,13 @@
       described in section 5.3; song-level acoustic characteristics are not
       physiological measurements, and the Music AI requests do not
       automatically include health data.
+    </li>
+    <li>
+      C9 Chat AI Processing relies on your separate consent under Article
+      6(1)(a). Where Chat processes health data, your explicit consent under
+      Article 9(2)(a) is the additional condition. Reply allowance and payment
+      records are separate from Chat content and are processed as necessary
+      to provide and settle the requested service under Article 6(1)(b).
     </li>
   </ul>
 
@@ -1100,6 +1225,33 @@
         </td>
       </tr>
       <tr>
+        <th scope="row">C9 consent evidence</th>
+        <td>
+          A separate local Keychain record without automatic calendar expiry.
+          Withdrawal updates the saved decision. Removing the App does not
+          guarantee deletion of Keychain records.
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Chat conversation</th>
+        <td>
+          The App holds the open conversation in memory and clears it when
+          Chat closes or the active profile context changes. The App does not
+          keep a transcript archive.
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Chat meal suggestion history</th>
+        <td>
+          A protected local cache of published suggestions, including meal
+          slots, dish names, calories and protein. Chat reads up to 42 calendar
+          days. Writes prune older entries and keep up to 12 published
+          revisions per day for the same profile and time zone. Withdrawal
+          blocks use of the previous grant's cache and triggers its removal.
+          This does not delete the underlying food journal or nutrition plan.
+        </td>
+      </tr>
+      <tr>
         <th scope="row">C3 and C4 choices</th>
         <td>
           Independent values in local App settings, off when no choice is
@@ -1159,6 +1311,7 @@
     <li>independently withdraw or grant <a href="#story-ai-processing">C6 Story AI consent</a>;</li>
     <li>independently withdraw or grant <a href="#voice-training-ai-processing">C7 Voice Training AI consent</a>;</li>
     <li>independently withdraw or grant <a href="#apple-music-ai-processing">C8 Apple Music AI consent</a> and separately manage Apple Music permissions;</li>
+    <li>independently withdraw or grant <a href="#chat-ai-processing">Chat AI Processing consent</a> and separately manage iOS microphone and speech recognition permissions;</li>
     <li>independently change your local C3 and C4 choices in Consent Center;</li>
     <li>delete confirmed meal groups or stop using ESIVA;</li>
     <li>
