@@ -1,0 +1,74 @@
+.launch-waitlist {
+  padding: clamp(36px, 5vw, 64px) 16px;
+  border-block: 1px solid #e8bbfa35;
+  background: radial-gradient(ellipse at top, #352447, #151329 72%);
+  color: #fff;
+  text-align: center;
+}
+.launch-waitlist h2 {
+  margin: 0;
+  scroll-margin-top: 86px;
+  font-size: clamp(24px, 3.5vw, 42px);
+  letter-spacing: -.035em;
+}
+.launch-waitlist p { margin: 0; }
+.launch-waitlist .waitlist-date { margin-top: 8px; color: #e4d4ec; font-size: 14px; }
+.waitlist-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 16px);
+  max-width: 432px;
+  margin: 22px auto 25px;
+}
+.waitlist-clock[hidden] { display: none; }
+.waitlist-digits {
+  position: relative;
+  display: block;
+  border: 1px solid #a68eb363;
+  border-radius: 9px;
+  padding: .2em 0;
+  background: linear-gradient(#302a3b 50%, #211c2b 50%);
+  box-shadow: 0 3px 0 #0f0b18;
+  color: #fff5e3;
+  font: 700 clamp(25px, 7vw, 54px)/1.1 ui-monospace, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.waitlist-digits::after {
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid #0f0b1880;
+  content: "";
+}
+.waitlist-unit {
+  display: block;
+  margin-top: 9px;
+  color: #e4d4ec;
+  font-size: clamp(9px, 2.6vw, 11px);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.waitlist-clock[hidden] + .waitlist-greeting,
+.waitlist-clock[hidden] + .waitlist-greeting[hidden] + p { margin-top: 18px; }
+.launch-waitlist .waitlist-greeting { margin-bottom: 12px; font-size: 22px; font-weight: 650; }
+.waitlist-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 12px 0;
+  padding: 0 22px;
+  border-radius: 24px;
+  background: #f0c7f5;
+  color: #2a1433;
+  font-weight: 700;
+  text-decoration: none;
+}
+.waitlist-link:hover { background: #ffe4ff; }
+.launch-waitlist a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.launch-waitlist .waitlist-note {
+  max-width: 52ch;
+  margin-inline: auto;
+  color: #ded0e5;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.waitlist-note a { text-underline-offset: .15em; }
