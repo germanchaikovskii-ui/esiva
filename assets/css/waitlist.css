@@ -12,7 +12,6 @@
   letter-spacing: -.035em;
 }
 .launch-waitlist p { margin: 0; }
-.launch-waitlist .waitlist-date { margin-top: 8px; color: #e4d4ec; font-size: 14px; }
 .waitlist-clock {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

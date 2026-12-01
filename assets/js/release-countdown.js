@@ -1,6 +1,6 @@
 {
-  const target = Date.parse(document.querySelector('#christmas-target').dateTime);
   const clock = document.querySelector('.waitlist-clock');
+  const target = Date.parse(clock.dataset.countdownTarget);
   const greeting = document.querySelector('.waitlist-greeting');
   const units = { days: 86400, hours: 3600, minutes: 60, seconds: 1 };
   const digits = Object.entries(units).map(([name, seconds]) => [
