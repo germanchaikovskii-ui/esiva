@@ -56,3 +56,14 @@
 .bubble:nth-child(odd){align-self:flex-end;background:#434343;color:white;border-radius:15px 15px 3px 15px}
 .bubble small {margin-bottom:4px}.bubble:nth-child(odd) small{color:#ddd}
 @media(max-width:700px){.scene{padding:12px}.tip{padding:7px 9px}.metric b{font-size:19px}.scene-dialog,.scene-agenda{gap:5px}.why-pair .why-interface{padding-top:17px}}
+
+.program-wall {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:6px}
+.program-wall>div,.setup-stack>div {background:#fafaf8;border:1px solid #999;box-shadow:2px 3px 0 #0002;padding:12px;transform:rotate(-2deg)}
+.program-wall>div:nth-child(3n) {background:#393939;color:white;transform:rotate(2deg)}
+.program-wall>div:nth-child(3n) small {color:#ddd}
+.program-wall>div:last-child {grid-column:1/-1}
+.program-wall b {font-size:clamp(18px,2vw,28px)}
+.setup-stack {display:grid;align-content:center;gap:3px}
+.setup-stack>div {margin-right:7%}
+.setup-stack>div:nth-child(even) {margin:0 0 0 8%;transform:rotate(2deg);background:#dadad8}
+.setup-stack b {display:block;border-bottom:2px solid #999;padding-block:5px;font:600 clamp(15px,1.4vw,21px) monospace}
