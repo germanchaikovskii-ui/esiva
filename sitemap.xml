@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://esiva.app/</loc></url>
+  <url><loc>https://esiva.app/how-it-works/</loc></url>
+  <url><loc>https://esiva.app/features/</loc></url>
+  <url><loc>https://esiva.app/in-house-research/</loc></url>
+  <url><loc>https://esiva.app/use-cases/</loc></url>
+  <url><loc>https://esiva.app/insights/</loc></url>
+  <url><loc>https://esiva.app/resources/</loc></url>
+  <url><loc>https://esiva.app/faq/</loc></url>
+  <url><loc>https://esiva.app/instructions/</loc></url>
   <url><loc>https://esiva.app/support/</loc></url>
   <url><loc>https://esiva.app/privacy/</loc></url>
   <url><loc>https://esiva.app/terms/</loc></url>
-  <url><loc>https://esiva.app/instructions/</loc></url>
+  <url><loc>https://esiva.app/merch/</loc></url>
 </urlset>
