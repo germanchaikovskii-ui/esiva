@@ -62,8 +62,7 @@ a {
 
   background: rgba(5,8,30,.52);
 
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+
 }
 
 .brand {

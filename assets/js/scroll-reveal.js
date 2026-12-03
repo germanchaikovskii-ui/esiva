@@ -20,8 +20,8 @@
   }, { rootMargin: '0px 0px -7% 0px' });
 
   const viewportBottom = document.documentElement.clientHeight;
-  for (const target of targets) {
-    if (target.getBoundingClientRect().top < viewportBottom) continue;
+  const belowFold = Array.from(targets).filter(target => target.getBoundingClientRect().top >= viewportBottom);
+  for (const target of belowFold) {
     target.classList.add('scroll-reveal', 'is-waiting');
     if (target.classList.contains('app-gallery')) {
       target.classList.add('scroll-reveal--screens');

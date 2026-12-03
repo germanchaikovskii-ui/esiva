@@ -18,137 +18,134 @@
   if (!banner) return;
 
   const video = banner.querySelector('video');
-  const sources = [...video.querySelectorAll('source[data-src]')];
   const control = banner.querySelector('button');
+  const sources = [...video.querySelectorAll('source[data-src]')];
   const cues = [...banner.querySelectorAll('[data-start]')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const bounds = banner.getBoundingClientRect();
-  let inView = bounds.bottom > 0 && bounds.top < window.innerHeight;
+  let inView = bounds.top < innerHeight && bounds.bottom > 0;
+  let manual = false;
+  let hold = false;
+  let attempt = 0;
+  let starting = false;
+  let timer;
   let current = cues[0];
-  let loaded = false;
-  let stalled = false;
-  let userPaused = false;
-  let userRequested = false;
-  let pending;
-  let stallTimer;
 
-  video.defaultMuted = true;
-  video.muted = true;
+  video.muted = video.defaultMuted = true;
   video.playsInline = true;
 
-  function setCaption(cue) {
+  function caption(cue) {
     if (current === cue) return;
     current.hidden = true;
     cue.hidden = false;
     current = cue;
   }
 
-  function updateControl() {
-    control.textContent = video.paused ? (loaded ? 'Play video' : 'Load video') : 'Pause video';
+  function allowed() {
+    return inView && !document.hidden && !hold &&
+      (manual || (!motion.matches && !isLimitedConnection()));
   }
 
-  function showPoster() {
-    clearTimeout(stallTimer);
-    loaded = false;
+  function clearTimer() {
+    clearTimeout(timer);
+    timer = undefined;
+  }
+
+  function poster() {
+    ++attempt;
+    starting = false;
+    manual = false;
+    clearTimer();
     video.pause();
-    for (const source of sources) source.removeAttribute('src');
-    video.load();
-    banner.classList.remove('is-playing');
-    setCaption(cues[0]);
-    updateControl();
-  }
-
-  function watchForStall() {
-    clearTimeout(stallTimer);
-    if (!loaded || userPaused || !inView || document.hidden) return;
-    stallTimer = setTimeout(() => {
-      stalled = true;
-      userRequested = false;
-      showPoster();
-    }, 8000);
-  }
-
-  function shouldPlay() {
-    return inView && !document.hidden && !userPaused &&
-      (userRequested || (!motion.matches && !stalled && !isLimitedConnection()));
-  }
-
-  function play() {
-    if (pending || !video.paused || !shouldPlay()) return;
-    if (!loaded) {
-      for (const source of sources) source.src = source.dataset.src;
-      loaded = true;
+    if (video.hasAttribute('src')) {
+      video.removeAttribute('src');
       video.load();
     }
-    video.muted = true;
-    watchForStall();
-    pending = video.play().catch(error => {
-      if (error.name === 'NotAllowedError') clearTimeout(stallTimer);
-    }).finally(() => {
-      pending = undefined;
-      if (!shouldPlay()) video.pause();
-      updateControl();
+    banner.classList.remove('is-playing');
+    caption(cues[0]);
+    control.textContent = 'Play video';
+  }
+
+  function fallback() {
+    hold = true;
+    poster();
+  }
+
+  function deadline() {
+    if (timer === undefined && allowed()) timer = setTimeout(fallback, 6000);
+  }
+
+  function sync() {
+    if (!allowed()) {
+      if (starting || motion.matches || isLimitedConnection()) {
+        poster();
+      } else {
+        clearTimer();
+        video.pause();
+        manual = false;
+        control.textContent = 'Play video';
+      }
+      return;
+    }
+    if (starting || !video.paused) return;
+    const source = sources.find(item => !item.media || matchMedia(item.media).matches);
+    if (!source) return fallback();
+    const id = ++attempt;
+    starting = true;
+    if (!video.hasAttribute('src')) video.src = source.dataset.src;
+    deadline();
+    video.play().then(() => {
+      if (id === attempt) starting = false;
+    }).catch(() => {
+      if (id === attempt) fallback();
     });
   }
 
-  function syncPlayback() {
-    if (shouldPlay()) {
-      play();
-    } else {
-      clearTimeout(stallTimer);
-      video.pause();
-    }
+  function reveal() {
+    if (!allowed() || video.paused || !video.hasAttribute('src')) return;
+    clearTimer();
+    banner.classList.add('is-playing');
+    control.textContent = 'Pause video';
   }
 
-  control.hidden = false;
-  control.addEventListener('click', () => {
-    userPaused = !video.paused;
-    userRequested = !userPaused;
-    syncPlayback();
-  });
-
   video.addEventListener('playing', () => {
-    clearTimeout(stallTimer);
-    banner.classList.add('is-playing');
-    updateControl();
+    if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(reveal);
+    else reveal();
   });
-  video.addEventListener('pause', updateControl);
-  video.addEventListener('waiting', watchForStall);
   video.addEventListener('timeupdate', () => {
-    if (loaded) setCaption(cues.findLast(cue => Number(cue.dataset.start) <= video.currentTime) || cues[0]);
+    if (video.currentTime <= 0 || video.paused || !allowed()) return;
+    reveal();
+    caption(cues.findLast(cue => Number(cue.dataset.start) <= video.currentTime) || cues[0]);
   });
-  video.addEventListener('error', () => {
-    if (!loaded) return;
-    stalled = true;
-    userRequested = false;
-    showPoster();
+  video.addEventListener('waiting', deadline);
+  video.addEventListener('stalled', deadline);
+  video.addEventListener('error', () => { if (video.hasAttribute('src')) fallback(); });
+  control.hidden = false;
+  control.textContent = 'Play video';
+  control.addEventListener('click', () => {
+    if (starting) return fallback();
+    if (!video.paused) {
+      hold = true;
+      sync();
+      return;
+    }
+    manual = true;
+    hold = false;
+    sync();
   });
-  sources.at(-1)?.addEventListener('error', () => {
-    if (loaded && video.readyState === 0) watchForStall();
-  });
-
-  video.addEventListener('canplay', play);
-  window.addEventListener('pageshow', syncPlayback);
-  document.addEventListener('visibilitychange', syncPlayback);
-  motion.addEventListener('change', syncPlayback);
-  connection?.addEventListener?.('change', () => {
-    if (isLimitedConnection() && loaded && !userRequested) showPoster();
-    else syncPlayback();
-  });
-
+  function preferencesChanged() {
+    manual = false;
+    sync();
+  }
+  motion.addEventListener('change', preferencesChanged);
+  connection?.addEventListener?.('change', preferencesChanged);
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('pageshow', sync);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      syncPlayback();
+      sync();
     }).observe(banner);
   }
-  document.addEventListener('pointerdown', event => {
-    if (!control.contains(event.target)) play();
-  }, { passive: true });
-  document.addEventListener('keydown', event => {
-    if (!control.contains(event.target)) play();
-  });
-
-  updateControl();
-  play();
+  sync();
 })();

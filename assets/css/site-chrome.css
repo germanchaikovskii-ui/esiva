@@ -1,5 +1,5 @@
 /* Identical navigation and company identity across every ESIVA route. */
-.site-header{background:rgba(8,10,34,.9);border-color:#ffffff24}
+.site-header{background:#101128;border-color:#ffffff24}
 .brand img{border-radius:23%;box-shadow:0 0 18px #ee00be22}
 .site-nav a{color:#e0dce9}
 .site-nav a[aria-current=page]{color:#fff;background:#ffffff15}
