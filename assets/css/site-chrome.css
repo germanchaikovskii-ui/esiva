@@ -168,3 +168,7 @@ nav.social-links {
 }
 
 .site-header:not(.menu-ready) .resource-trigger { display: none; }
+
+body > .site-footer { box-sizing:border-box; width:100%; max-width:none; margin-inline:0; }
+.site-footer nav[aria-label="Footer navigation"] { max-width:1100px; }
+.product-film-page > .site-footer { margin-top:0; }

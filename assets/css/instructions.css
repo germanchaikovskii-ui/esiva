@@ -83,10 +83,9 @@
 
 .lesson-link:hover { color: #fff; }
 .lesson-link:focus-visible { outline: 2px solid #ebbdff; outline-offset: 4px; }
-.instructions-page .site-footer { width: min(calc(100% - 56px), 1120px); }
 
 @media (max-width: 620px) {
-  .instructions-main, .instructions-page .site-footer { width: calc(100% - 32px); }
+  .instructions-main { width: calc(100% - 32px); }
   .instructions-main { padding-top: 160px; }
   .instructions-grid { grid-template-columns: minmax(0, 1fr); }
   .lesson { border-radius: 18px; }
