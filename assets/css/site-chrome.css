@@ -73,7 +73,7 @@
     position: absolute;
     inset-inline: 0;
     top: calc(100% + 6px);
-    max-height: min(430px, calc(100dvh - 86px));
+    max-height: calc(100dvh - 86px);
     overflow-y: auto;
     overscroll-behavior-y: contain;
     padding: 8px;
@@ -138,17 +138,33 @@ nav.social-links {
 .site-footer .social-links a { background: #17152d; color: white; }
 .site-footer .social-links a:hover, .site-footer.info-footer .social-links a:hover { background: #492558; }
 .site-footer .social-links a:focus-visible { outline: 3px solid #ab4fa3; outline-offset: 3px; }
-.resource-nav { display: flex; align-items: center; position: relative; }
-.resource-nav > a { padding-right: 2px; }
-.resource-disclosure summary { display: grid; place-items: center; list-style: none; cursor: pointer; width: 36px; min-height: 44px; color: white; border-radius: 10px; }
-.resource-disclosure summary::-webkit-details-marker { display: none; }
-.resource-disclosure summary:hover, .resource-disclosure[open] summary { background: #ffffff22; }
-.resource-disclosure summary:focus-visible { outline: 2px solid white; }
-.resource-links { display: grid; position: absolute; z-index: 3; top: 100%; right: 0; min-width: 165px; padding: 8px; border-radius: 14px; background: #10112d; box-shadow: 0 10px 24px #06071c44; }
-.resource-links a { display: flex; align-items: center; min-height: 40px; }
-@media(max-width:700px) {
-  .resource-nav { display: grid; grid-template-columns: 1fr 44px; }
-  .resource-disclosure { display: contents; }
-  .resource-disclosure summary { width: 44px; }
-  .resource-links { grid-column: 1/-1; position: static; box-shadow: none; padding-left: 16px; }
+
+.site-footer {
+  background: #f3f2f5;
+  color: #474558;
+  padding-inline: 18px;
 }
+.site-footer nav a, .site-footer .company-details { color: inherit; }
+.site-footer nav a:hover, .site-footer .company-details a:hover { color: #67245e; }
+.site-footer nav.social-links { width: fit-content; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.site-footer .social-links a { color: white; }
+.site-footer .social-links a:hover { color: white; }
+.resource-nav { position: relative; }
+.resource-trigger {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px;
+  background: transparent; color: #e0dce9; font: inherit; font-size: 12px; font-weight: 550; cursor: pointer;
+}
+.resource-trigger::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.resource-trigger[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.resource-trigger:hover, .resource-trigger[aria-expanded="true"] { background: #ffffff18; color: white; }
+.resource-trigger:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.resource-links:not([hidden]) { display: grid; }
+.resource-links { position: absolute; right: 0; top: calc(100% + 4px); min-width: 174px; padding: 6px; border-radius: 14px; background: #10112d; box-shadow: 0 10px 24px #06071c44; }
+.resource-links a { display: flex; align-items: center; min-height: 42px; }
+@media(max-width:700px) {
+  .resource-trigger { width: 100%; justify-content: space-between; padding: 8px 15px 8px 12px; font-size: 14px; }
+  .resource-links { position: static; padding: 0 0 0 14px; box-shadow: none; }
+}
+
+.site-header:not(.menu-ready) .resource-trigger { display: none; }

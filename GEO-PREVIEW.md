@@ -27,3 +27,7 @@ Source folders: ESIVA-Creative-Studio/library/brand/visual-guidelines.md and lib
 The first screen pairs static product copy with the original day film and poster. Resources retains a direct landing link and adds a native disclosure for six existing destinations. Header and footer use common labels across the site, including the 404 template. Guide screenshots reuse the homepage iPhone frame. Footer social links have individual dark buttons.
 
 Reviewed all 14 templates at 1440 and 390 CSS pixels via localhost in WebKit. Checks cover resource disclosure, Escape focus restoration, outside clicks, mobile navigation, screenshot proportions and hero visibility. Existing privacy and terms article HTML matched the parent commit.
+
+## Warm-cache visual regression
+
+A WebKit fixture served the 522fa94 HTML with styles from 60ded08 under their shared historical URLs. The heading computed to rgb(8,10,44), the pre-film intro measured 246px and the information-page social group painted a dark background. Local CSS and JS references now carry their content digests. Ordinary reload in the same WebKit session fetched the new styles. The film leads the hero with static text immediately below. Resources uses a single disclosure button, one CSS chevron and an overview link in its panel. Footer checks at 1440 and 390 CSS pixels found a transparent group, individual dark buttons and an 8px gap. Archive: sibling directory esiva-visual-qa-CRwdiA (full-size PNGs and geometry.log).
