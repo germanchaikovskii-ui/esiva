@@ -36,12 +36,8 @@
 
 .business-id{white-space:nowrap}
 
-@media (min-width: 701px) and (max-width: 760px) {
-  .site-header .site-nav { gap: 0; }
-  .site-header .site-nav a { padding: 9px 8px; font-size: 11px; }
-}
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .site-header {
     gap: 8px;
     flex-wrap: wrap;
@@ -162,7 +158,7 @@ nav.social-links {
 .resource-links:not([hidden]) { display: grid; }
 .resource-links { position: absolute; right: 0; top: calc(100% + 4px); min-width: 174px; padding: 6px; border-radius: 14px; background: #10112d; box-shadow: 0 10px 24px #06071c44; }
 .resource-links a { display: flex; align-items: center; min-height: 42px; }
-@media(max-width:700px) {
+@media(max-width:900px) {
   .resource-trigger { width: 100%; justify-content: space-between; padding: 8px 15px 8px 12px; font-size: 14px; }
   .resource-links { position: static; padding: 0 0 0 14px; box-shadow: none; }
 }

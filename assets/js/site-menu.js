@@ -3,7 +3,7 @@ const siteMenu = document.querySelector('#site-navigation');
 
 if (menuButton && siteMenu) {
   const header = menuButton.closest('.site-header');
-  const mobile = window.matchMedia('(max-width: 700px)');
+  const mobile = window.matchMedia('(max-width: 900px)');
   const isOpen = () => menuButton.getAttribute('aria-expanded') === 'true';
   const setOpen = (open) => menuButton.setAttribute('aria-expanded', String(open));
 
@@ -45,5 +45,5 @@ if (resources) {
   };
   document.addEventListener('click', closeOutside);
   document.addEventListener('focusin', closeOutside);
-  window.matchMedia('(max-width: 700px)').addEventListener('change', () => setExpanded(false));
+  window.matchMedia('(max-width: 900px)').addEventListener('change', () => setExpanded(false));
 }
