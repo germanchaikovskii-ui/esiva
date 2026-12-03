@@ -2,11 +2,10 @@
 .guide-lead{display:flex;align-items:center;justify-content:space-between;gap:5vw;padding-bottom:48px}
 .guide-lead h1{max-width:15ch;font-size:clamp(40px,6vw,78px);line-height:1.04;letter-spacing:-.045em;margin:15px 0 22px}
 .guide-lead p:last-child{font-size:clamp(18px,2vw,23px);line-height:1.55;max-width:53ch}
-.guide figure{margin:0;padding:20px 32px;border-radius:32px;background:#12132e}
-.guide figure img{display:block;width:clamp(120px,15vw,170px);height:auto;border-radius:14px}
+.guide-lead .phone-frame{--device-width:clamp(180px,19vw,240px);flex-shrink:0}
 .guide-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .guide section{background:#fffc;border:1px solid #ddd4df;border-radius:20px;padding:clamp(22px,3vw,36px);scroll-margin-top:110px}
 .guide h2{font-size:clamp(22px,3vw,32px);line-height:1.12;margin:0}
 .guide section p{line-height:1.65;margin:14px 0}
 .guide a{color:#7e217f;text-underline-offset:3px}
-@media(max-width:700px){.guide{padding-top:114px}.guide-lead{display:block}.guide figure{margin-top:22px;display:grid;place-items:center}.guide-sections{grid-template-columns:1fr}}
+@media(max-width:700px){.guide{padding-top:114px}.guide-lead{display:block}.guide .phone-frame{margin:24px auto 0}.guide-sections{grid-template-columns:1fr}}

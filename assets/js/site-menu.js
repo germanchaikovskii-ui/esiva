@@ -23,3 +23,21 @@ if (menuButton && siteMenu) {
   mobile.addEventListener('change', () => setOpen(false));
   header.classList.add('menu-ready');
 }
+
+const resources = document.querySelector('.resource-disclosure');
+if (resources) {
+  const summary = resources.querySelector('summary');
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && resources.open) {
+      event.stopImmediatePropagation();
+      resources.open = false;
+      summary.focus();
+    }
+  }, true);
+  const closeOutside = (event) => {
+    if (!resources.contains(event.target)) resources.open = false;
+  };
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  window.matchMedia('(max-width: 700px)').addEventListener('change', () => { resources.open = false; });
+}

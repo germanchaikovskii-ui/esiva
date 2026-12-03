@@ -87,3 +87,9 @@
 .app-device img[data-screen-full] {
   background: #101218 var(--screen-preview) center / cover no-repeat;
 }
+
+.film-hero { background:#10132d; color:#fff; }
+.film-intro { max-width:1440px; margin:auto; padding:clamp(18px,3vw,44px) 5%; display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:5%; }
+.film-intro h1 { margin:0; font-size:clamp(32px,4.4vw,70px); line-height:1.02; letter-spacing:-.045em; }
+.film-intro p { margin:0; max-width:48ch; font-size:clamp(16px,1.45vw,22px); line-height:1.45; }
+@media(max-width:700px){.film-intro{display:block}.film-intro p{margin-top:12px}}
