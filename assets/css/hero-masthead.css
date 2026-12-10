@@ -10,3 +10,23 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+@media (max-width: 700px) {
+  .film-hero .film-intro {
+    padding-block: 16px 18px;
+    text-align: center;
+  }
+  .film-intro h1 {
+    font-size: clamp(2.125rem, 9vw, 2.625rem);
+    line-height: 1.03;
+  }
+  .film-intro p {
+    max-width: 31ch;
+    margin: 8px auto 0;
+    text-wrap: balance;
+  }
+  .film-signoff {
+    padding-block: 14px;
+    text-wrap: balance;
+  }
+}
