@@ -1,0 +1,14 @@
+.film-hero .film-intro {
+  padding-block: clamp(20px, 2.8vw, 42px);
+}
+.film-hero .day-film-copy p {
+  width: fit-content;
+  padding: .45em .75em;
+  border-radius: .45em;
+  background: #101126cf;
+  font-size: clamp(15px, 1.25vw, 19px);
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-shadow: none;
+}
